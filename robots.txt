@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://andresf-galeanot.github.io/sitemap.xml
+Sitemap: https://andres-f-galeano-t-github-io-theta.vercel.app/sitemap.xml
