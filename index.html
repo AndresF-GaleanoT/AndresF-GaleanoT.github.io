@@ -618,6 +618,12 @@
     const groundY = innerHeight - baseBottom;
     // asomado desde abajo: se ve la cabeza completa con el cuello y la cadena (40 % de arriba)
     if (p.mode === 'edge') return [x0, (H * (1 - .40)) / innerHeight * 100, sc, 0];
+    // Hero en móvil: el gato nunca más alto que el espacio libre bajo el nombre
+    if (p.id === heroId && innerWidth < 768) {
+      const free = groundY - (word.getBoundingClientRect().bottom + 12);
+      const fit = Math.min(sc, free / cat.offsetHeight);
+      return [x0, y0, Math.max(fit, .3), r0];
+    }
     if (!p.ref) return p.v;
     const r = p.ref.getBoundingClientRect();
     // asomado: lado derecho del elemento (los títulos van alineados a la izquierda); encima: según el lado
@@ -654,6 +660,8 @@
   const mouse = { a:0, t:-1e9 };
   let last = performance.now(), active = null;
   const lastSec = stops[stops.length - 1];
+  const heroId = stops[0].id;
+  const word = document.querySelector('.word');
 
   const frame = now => {
     const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
