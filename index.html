@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrés Galeano · Cloud Engineer | AWS, DevOps y Data Engineering</title>
+<meta name="description" content="Andrés Galeano, Cloud Engineer en Bogotá: AWS, Terraform, DevOps y Data Engineering. Lakehouse de 5,7 M de contratos públicos en AWS, Top 2% en TryHackMe. Busco prácticas o rol junior.">
+<meta name="author" content="Andrés Felipe Galeano Téllez">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://andresf-galeanot.github.io/">
+<meta name="theme-color" content="#0000FF">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Andrés Galeano">
+<meta property="og:title" content="Andrés Galeano · Cloud Engineer">
+<meta property="og:description" content="Andrés Galeano, Cloud Engineer en Bogotá: AWS, Terraform, DevOps y Data Engineering. Lakehouse de 5,7 M de contratos públicos en AWS, Top 2% en TryHackMe. Busco prácticas o rol junior.">
+<meta property="og:url" content="https://andresf-galeanot.github.io/">
+<meta property="og:image" content="https://andresf-galeanot.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andrés Galeano, Cloud Engineer, junto a su mascota: un gato negro con hoodie">
+<meta property="profile:first_name" content="Andrés">
+<meta property="profile:last_name" content="Galeano">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Andrés Galeano · Cloud Engineer">
+<meta name="twitter:description" content="Andrés Galeano, Cloud Engineer en Bogotá: AWS, Terraform, DevOps y Data Engineering. Lakehouse de 5,7 M de contratos públicos en AWS, Top 2% en TryHackMe. Busco prácticas o rol junior.">
+<meta name="twitter:image" content="https://andresf-galeanot.github.io/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Andrés Felipe Galeano Téllez", "alternateName": "Andrés Galeano", "jobTitle": "Cloud Engineer", "url": "https://andresf-galeanot.github.io/", "image": "https://andresf-galeanot.github.io/og-image.png", "description": "Cloud Engineer (AWS, Linux, Python), DevOps, Data Engineering y seguridad en la nube.", "address": {"@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Santo Tomás, Seccional Tunja"}, "knowsAbout": ["AWS", "Terraform", "DevOps", "Data Engineering", "Apache Spark", "Apache Iceberg", "Python", "SQL", "Docker", "Ciberseguridad", "IA generativa"], "knowsLanguage": ["es", "en"], "sameAs": ["https://www.linkedin.com/in/andres-galeano-dev", "https://github.com/AndresF-GaleanoT"]}</script>
+<link rel="preload" href="fonts/SpaceGrotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fuentes.css">
+<link rel="preload" href="gato-cuerpo.webp" as="image" type="image/webp">
+<style>
+  :root{
+    --page:#0B0B0F;
+    --bg:#0000FF;
+    --bg-line:#5C5CFF;
+    --accent:#39FF14;
+    --accent-ink:#000000;
+    --cream:#F3F1EA;
+    --ink:#FFFFFF;
+    --ink-soft:rgba(255,255,255,.72);
+    --radius:22px;
+    --gutter:12px;
+    --display:'Space Grotesk', system-ui, sans-serif;
+    --body:'Space Grotesk', system-ui, sans-serif;
+    --mono:'IBM Plex Mono', ui-monospace, monospace;
+    --word-size:200px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  html,body{background:var(--page);color:var(--ink);font-family:var(--body)}
+  body{padding:var(--gutter);overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+
+  /* ================= Hero ================= */
+  .hero{position:relative;overflow:hidden;min-height:calc(100svh - var(--gutter)*2);
+    background:var(--bg);border-radius:var(--radius)}
+  .texture{position:absolute;inset:-20px;z-index:0;opacity:.55;pointer-events:none;
+    transform:translate(var(--tx,0px), calc(var(--ty,0px) + var(--tsy,0px)));transition:transform .25s ease-out}
+  .texture svg{width:100%;height:100%}
+  .word{position:absolute;left:0;right:0;top:50%;z-index:1;width:max-content;margin:0 auto;text-align:center;
+    font-family:var(--display);font-weight:300;font-size:var(--word-size);line-height:.86;white-space:nowrap;
+    letter-spacing:-.01em;pointer-events:none;transform:translateY(calc(-46% + var(--wy,0px)))}
+  .word .line{display:block}
+  .word .line span{display:inline-block}
+  .nav{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:flex-start;
+    justify-content:space-between;padding:22px 26px;gap:24px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:42px;height:42px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;flex:none;
+    font-family:var(--display);font-size:14px}
+  .tagline{font-size:12px;line-height:1.3;font-weight:500;max-width:160px}
+  .links{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);font-size:14px;font-weight:500}
+  .links a:not(.cta){position:relative}
+  .links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;
+    transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  .links a:not(.cta):hover::after{transform:scaleX(1)}
+  .cta{background:var(--accent);color:var(--accent-ink);padding:10px 20px;border-radius:999px;font-weight:600;
+    transition:transform .2s, filter .2s;display:inline-flex;align-items:center;gap:8px}
+  .cta:hover{transform:translateY(-2px);filter:brightness(1.05)}
+  a:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:999px}
+  .menu-btn{display:none;background:none;border:1px solid var(--ink-soft);color:var(--ink);width:40px;height:40px;
+    border-radius:50%;font-size:16px;cursor:pointer}
+  .micro{position:absolute;z-index:1;bottom:26px;font-family:var(--mono);font-size:11px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+  .micro.l{left:28px}.micro.r{right:28px}
+
+  /* ================= Gato animado =================
+     .mascot  posición en la página (la mueve un motor de muelles en JS)
+     .rig     pasos, inclinación, giro y aplastamiento
+     .head    cabeza con párpados · .props objetos de cada sección junto al gato */
+  .mascot{position:fixed;left:50%;bottom:calc(var(--gutter) + 2vh);z-index:1;
+    height:min(84vh, 880px);aspect-ratio:808/1906;pointer-events:none;will-change:transform;
+    transform-origin:50% 100%;transform:translateX(-50%);container-type:inline-size}
+  .rig{position:relative;width:100%;height:100%;container-type:inline-size;transform-origin:50% 100%;will-change:transform}
+  .rig-inner{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite;
+    filter:drop-shadow(0 26px 34px rgba(0,0,30,.3))}
+  .rig img{position:absolute;left:0;top:0;width:100%;user-select:none}
+  .rig .body{height:100%}
+  .contact{position:absolute;left:19%;bottom:-1.6%;width:62%;height:4.4%;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));will-change:transform,opacity}
+
+  .head{position:absolute;left:0;top:0;width:100%;height:27.02%;transform-origin:50% 93.2%;will-change:transform}
+  .head-inner{position:absolute;inset:0}
+  .head img{height:100%}
+  .lid{position:absolute;top:59.2%;width:13.6%;height:12.4%;border-radius:50%;background:linear-gradient(#25232a,#3b3b3e);
+    transform:scaleY(0);transform-origin:50% 0;transition:transform .07s ease-in}
+  .lid.l{left:29.46%}.lid.r{left:55.82%}
+  .blink .lid{transform:scaleY(1.05)}
+
+  /* Objetos por sección: aparecen con pop elástico cuando el gato se estaciona */
+  .props{position:absolute;inset:0;--side:1}
+  .prop-set{position:absolute;inset:0}
+  .prop{position:absolute;left:calc(50% + var(--side) * var(--px) * 1% + var(--nudge,0px));top:calc(var(--py) * 1%);
+    translate:-50% -50%;scale:0;opacity:0;transition:scale .22s ease-in, opacity .18s ease-in;
+    font-family:var(--mono);font-weight:500;font-size:9.5cqw;color:#000;line-height:1}
+  .prop-set.on .prop{scale:1;opacity:1;
+    transition:scale .65s cubic-bezier(.3,1.75,.45,1) calc(var(--d,0) * 110ms + 150ms), opacity .2s calc(var(--d,0) * 110ms + 150ms)}
+  .prop>*{animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--d,0) * -.8s)}
+  .bubble{display:block;background:#fff;border:.7cqw solid #000;border-radius:6cqw;padding:3cqw 5cqw;
+    box-shadow:1.8cqw 1.8cqw 0 #000;white-space:nowrap}
+  .tile{display:grid;place-items:center;width:28cqw;height:28cqw;border:.7cqw solid #000;border-radius:6cqw;
+    box-shadow:1.8cqw 1.8cqw 0 #000;font-size:8.5cqw}
+  .tile svg{width:58%;height:58%}
+  .tablet{display:grid;gap:2.5cqw;width:78cqw;padding:4cqw;background:#fff;border:.9cqw solid #000;box-shadow:2.4cqw 2.4cqw 0 #000;
+    font-size:6.5cqw;color:#000;text-align:left;transform-origin:100% 100%}
+  .tablet svg{width:100%;height:auto;display:block}
+  .t-head{font-size:5.5cqw;color:#0000FF}
+  .t-num{font-family:var(--body);font-weight:700;font-size:9cqw;letter-spacing:-.02em}
+  .prop-set.on .tablet{animation:pullout .7s cubic-bezier(.3,1.6,.45,1) .15s both}
+  @keyframes pullout{from{transform:translate(18cqw,24cqw) rotate(18deg) scale(.4)}to{transform:none}}
+  /* Iconos del stack: orbitan alrededor del gato en escritorio, cuadrícula en móvil */
+  .stack-cloud{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .stack-cloud li{width:56px;height:56px;display:grid;place-items:center;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000}
+  .stack-cloud li:nth-child(4n+1){background:#CCFF00}.stack-cloud li:nth-child(4n+3){background:#FF007F}.stack-cloud li:nth-child(4n){background:#39FF14}
+  .stack-cloud li img{width:58%;height:58%}
+  @media (min-width:1100px){
+    .stack-cloud{position:fixed;left:0;top:0;width:0;height:0;margin:0}
+    .stack-cloud li{position:fixed;left:0;top:0;opacity:0;transition:opacity .35s;will-change:transform}
+    .stack-cloud.show li{opacity:1;transition:opacity .5s calc(var(--i) * 40ms)}
+  }
+  .c-y{background:#CCFF00}.c-p{background:#FF007F}.c-g{background:#39FF14}.c-w{background:#fff}.c-b{background:#0000FF;color:#fff}
+  .c-b svg{stroke:#fff}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-3cqw) rotate(calc(var(--rot,0deg) * -1))}}
+  @media (max-width:1100px){ .prop{left:calc(50% + var(--side) * var(--px) * .5% + var(--nudge,0px))} }
+  /* Tabletas: gato más bajo para que él y sus objetos quepan en el panel */
+  @media (min-width:768px) and (max-width:1100px){ .mascot{height:min(64vh,640px)} .prop{font-size:8cqw} }
+
+  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,.988)}}
+  @keyframes tilt{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}28%{transform:rotate(-3deg)}
+    55%{transform:rotate(2.5deg)}62%{transform:rotate(2.5deg)}80%{transform:rotate(0)}}
+  @keyframes land{0%{transform:scale(1.04,.9)}60%{transform:scale(.98,1.03)}100%{transform:none}}
+  @keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
+  @keyframes caret{50%{opacity:0}}
+
+  /* ================= Paneles de color ================= */
+  .sec{position:relative;min-height:100svh;margin-top:var(--gutter);display:grid;align-items:center;
+    padding:14vh 6vw;color:var(--fg)}
+  .sec::before{content:"";position:absolute;inset:0;border-radius:var(--radius);background:var(--panel);z-index:0}
+  .sec>div{position:relative;z-index:2;width:100%}
+  @media (min-width:768px){ .sec>div{width:min(680px,52vw)} }
+  .left{justify-items:start}
+  .right{justify-items:end}
+  /* Paleta del portafolio: negro, blanco, verde #39FF14, rosa #FF007F, amarillo #CCFF00, azul #0000FF */
+  .p-yellow{--panel:#CCFF00;--fg:#000;--soft:rgba(0,0,0,.74);--hl:#0000FF}
+  .p-white{--panel:#FFFFFF;--fg:#000;--soft:rgba(0,0,0,.7);--hl:#FF007F}
+  .p-pink{--panel:#FF007F;--fg:#000;--soft:rgba(0,0,0,.78);--hl:#FFFFFF}
+  .p-blue{--panel:#0000FF;--fg:#FFFFFF;--soft:rgba(255,255,255,.84);--hl:#39FF14}
+  .p-green{--panel:#39FF14;--fg:#000;--soft:rgba(0,0,0,.74);--hl:#0000FF}
+
+  .num{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--hl);margin-bottom:10px;display:block}
+  .title{font-family:var(--display);font-weight:400;font-size:clamp(44px,6.6vw,104px);line-height:.92;letter-spacing:-.02em;margin-bottom:36px}
+  .big{font-family:var(--display);font-weight:300;font-size:clamp(26px,3.2vw,44px);line-height:1.12;margin-bottom:22px}
+  .big em{font-style:normal;color:var(--hl)}
+  .lead{color:var(--soft);font-size:17px;line-height:1.6;margin-bottom:26px;max-width:56ch}
+  .lead strong{color:var(--fg);font-weight:600}
+
+  .cards{display:grid;gap:14px}
+  .card{background:#fff;color:#000;border:2px solid #000;border-radius:18px;padding:24px 26px;
+    box-shadow:6px 6px 0 #000;transition:transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s}
+  .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #000}
+  .card .meta{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#0000FF}
+  .card h3{font-family:var(--display);font-weight:500;font-size:clamp(17px,1.7vw,22px);margin:8px 0 4px;line-height:1.2}
+  .card .org{font-size:14px;margin-bottom:8px;font-weight:600;color:#33333a}
+  .card p{color:#4a4a52;font-size:15px;line-height:1.55}
+  .card .repo{display:inline-flex;margin-top:14px;font-size:14px;font-weight:600;color:#0000FF}
+  .card .repo:hover{text-decoration:underline}
+  .compact{grid-template-columns:1fr 1fr}
+  .bullets{margin:12px 0 0;padding-left:0;display:grid;gap:6px}
+  .bullets li{position:relative;padding-left:18px;font-size:14.5px;line-height:1.5;color:#33333a}
+  .bullets li::before{content:"■";position:absolute;left:0;top:.05em;font-size:10px;color:#0000FF}
+  .card.feature{border-width:4px}
+  .card.feature h3{font-size:clamp(20px,2.2vw,28px)}
+  .cards>.cards{gap:14px}
+  @media (min-width:1100px){
+    #proyectos>div{width:min(1180px,62vw)}
+    #proyectos .compact{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+    #proyectos .compact .card p{font-size:13.5px}
+  }
+  .compact .card{padding:18px 20px}
+  .compact .card p{font-size:14px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .chips li{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    background:#fff;color:#000;border:1.5px solid #000;border-radius:999px;padding:5px 10px}
+  .tags li{background:transparent;border-color:var(--fg);color:var(--fg)}
+  .tags{margin-top:0}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:28px}
+  .stat{background:#fff;color:#000;border:2px solid #000;border-radius:16px;padding:16px;box-shadow:5px 5px 0 #000}
+  .stat b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(22px,2.3vw,32px);color:#0000FF}
+  .stat span{font-size:12px;color:#4a4a52}
+
+  .final{min-height:calc(100svh - var(--gutter)*2);justify-items:center;align-content:start;text-align:center;padding-top:12vh}
+  .final>div{width:min(860px,100%) !important}
+  .final .title{margin-bottom:22px}
+  .final .lead{margin:0 auto 32px}
+  .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+  .btn{padding:13px 24px;border-radius:999px;font-weight:600;display:inline-flex;transition:transform .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.solid{background:#000;color:#fff;border:2px solid #000;box-shadow:5px 5px 0 rgba(0,0,0,.35)}
+  .btn.line{border:2px solid #000;color:#000;background:#fff;box-shadow:5px 5px 0 #000}
+  footer{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--ink-soft);padding:28px 0 16px}
+
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:no-preference){
+    .word span{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*60ms + 150ms)}
+    .nav,.micro{animation:fade .8s ease .6s both}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .word span,.nav,.micro{animation:fade .8s ease both}
+    .reveal{transform:none}
+  }
+  @keyframes rise{from{transform:translateY(40%);opacity:0;filter:blur(14px)}to{transform:none;opacity:1;filter:blur(0)}}
+  @keyframes pop{from{opacity:0}to{opacity:1}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  @media (max-width:1100px){ .stats{grid-template-columns:repeat(2,1fr)} .compact{grid-template-columns:1fr} }
+  @media (max-width:767px){
+    .tagline,.links a:not(.cta){display:none}
+    .menu-btn{display:block}
+    .nav{padding:16px}
+    .mascot{height:64vh}
+    .micro.r{display:none}
+    .micro.l{display:none}
+    .sec{align-items:start;padding:10vh 20px 16vh}
+    .mascot{z-index:3}            /* en móvil flota encima, pequeño, en la esquina */
+    .props{display:none}
+    .right{justify-items:start}
+  }
+
+  /* ================= BRUTALISM =================
+     Sin esquinas, bordes negros gruesos, sombras duras, mayúsculas en negrita y cuadrícula a la vista. */
+  :root{--radius:0px;--b:3px solid #000;--hard:8px 8px 0 #000;--gutter:16px}
+  html,body{background:#fff;color:#000}
+  body{background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);
+    background-size:32px 32px}
+  .hero,.sec::before{border:var(--b);box-shadow:var(--hard);border-radius:0}
+  .hero{color:#fff}
+  .hero .micro{color:rgba(255,255,255,.8)}
+  .sec{margin-top:calc(var(--gutter) + 8px)}
+  .hero{background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:48px 48px}
+
+  .word{font-family:var(--body);font-weight:700;letter-spacing:-.045em;line-height:.8;text-transform:uppercase}
+  /* Nombre y gato en zonas separadas: nombre a la izquierda, gato a la derecha (móvil: nombre arriba, gato abajo) */
+  .word{z-index:3;color:#fff;text-shadow:.045em .045em 0 #000;-webkit-text-stroke:.012em #000;paint-order:stroke fill;
+    left:clamp(20px,4vw,64px);right:auto;margin:0;text-align:left;transform:translateY(calc(-50% + var(--wy,0px)))}
+  @media (max-width:767px){
+    .word{left:0;right:0;margin:0 auto;text-align:center;top:15%;transform:translateY(var(--wy,0px))}
+  }
+  .title{font-family:var(--body);font-weight:700;text-transform:uppercase;letter-spacing:-.04em;line-height:.98}
+  .big{font-family:var(--body);font-weight:600;letter-spacing:-.02em}
+  .card h3,.stat b{font-family:var(--body);font-weight:700;letter-spacing:-.02em}
+  .num{font-weight:500;color:var(--num-ink,#000);background:var(--hl);display:inline-block;padding:4px 8px;border:2px solid #000}
+  .p-yellow,.p-green{--num-ink:#fff}
+
+  .logo{border-radius:0;border:2px solid #000;font-family:var(--body);font-weight:700}
+  .tagline{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+  .links{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .cta,.btn{border-radius:0;border:2px solid #000;box-shadow:4px 4px 0 #000;text-transform:uppercase;font-family:var(--mono);
+    font-size:13px;letter-spacing:.06em;transition:transform .12s, box-shadow .12s}
+  .cta:hover,.btn:hover{transform:translate(4px,4px);box-shadow:0 0 0 #000;filter:none}
+  .btn.solid{box-shadow:4px 4px 0 #fff;border-color:#000}
+  .btn.solid:hover{box-shadow:0 0 0 #fff}
+  .menu-btn{border-radius:0;border:2px solid #fff}
+  a:focus-visible{outline:3px solid #000;outline-offset:3px;border-radius:0}
+
+  .card,.stat{border-radius:0;border:var(--b);box-shadow:var(--hard)}
+  .card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 #000}
+  .chips li{border-radius:0;border:2px solid #000;font-weight:500}
+  .bubble,.tile{border-radius:0}
+
+  /* Marquesina */
+  .marquee{position:relative;z-index:2;margin-top:calc(var(--gutter) + 8px);background:#000;color:#fff;border:var(--b);
+    box-shadow:var(--hard);overflow:hidden;white-space:nowrap;font-family:var(--body);font-weight:700;text-transform:uppercase;
+    font-size:clamp(20px,3vw,40px);letter-spacing:-.02em;padding:14px 0}
+  .marquee .track{display:inline-flex;gap:0;animation:marquee 28s linear infinite}
+  .marquee span{padding:0 22px}
+  .marquee i{font-style:normal;color:#39FF14}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee .track{animation-duration:70s}}
+
+  footer{position:relative;z-index:2;background:#000;color:#fff;border:var(--b);margin-top:calc(var(--gutter) + 8px);font-size:12px;padding:18px}
+  @media (max-width:767px){ :root{--gutter:10px;--hard:5px 5px 0 #000} }
+
+  /* ================= Ajustes de espacio en móvil ================= */
+  @media (max-width:767px){
+    :root{--gutter:10px;--hard:5px 5px 0 #000}
+    body{padding:var(--gutter)}
+    .sec{min-height:0;padding:48px 18px 64px;margin-top:calc(var(--gutter) + 6px)}
+    .num{margin-bottom:8px;font-size:11px}
+    .title{font-size:clamp(34px,10.5vw,44px);margin-bottom:22px}
+    .big{font-size:21px;line-height:1.2;margin-bottom:16px}
+    .lead{font-size:15.5px;line-height:1.55;margin-bottom:18px}
+    .cards,.cards>.cards{gap:12px}
+    .card{padding:18px;box-shadow:5px 5px 0 #000}
+    .card h3{font-size:18px}
+    .card p,.bullets li{font-size:14px}
+    .card .repo{margin-top:10px}
+    .chips{gap:5px;margin-top:10px}
+    .chips li{font-size:10px;padding:4px 8px}
+    .card.feature h3{font-size:20px}
+    .marquee{font-size:20px;padding:10px 0;margin-top:calc(var(--gutter) + 6px)}
+    .marquee span{padding:0 14px}
+    .stack-cloud{gap:8px;margin-top:18px}
+    .stack-cloud li{width:48px;height:48px;box-shadow:3px 3px 0 #000}
+    .final{min-height:0;padding:56px 18px 230px}
+    .final .lead{margin-bottom:24px}
+    .actions{gap:10px}
+    .btn{padding:12px 18px}
+    footer{padding:16px 12px;font-size:11px;margin-top:calc(var(--gutter) + 6px)}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="inicio" aria-label="Portada" data-cat="24,0,.95,0" data-cat-m="0,0,.96,0">
+  <div class="texture" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--bg-line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 140H180L230 190H420M420 190L470 140H640"/>
+      <path d="M1200 120H1010L960 170H820"/>
+      <path d="M0 520H140L200 580H360"/>
+      <path d="M1200 560H1060L1000 500H860L820 460"/>
+      <path d="M90 300V420L130 460M1110 280V400L1070 440"/>
+      <g fill="var(--bg-line)" stroke="none">
+        <circle cx="420" cy="190" r="5"/><circle cx="640" cy="140" r="5"/><circle cx="820" cy="170" r="5"/>
+        <circle cx="360" cy="580" r="5"/><circle cx="820" cy="460" r="5"/><circle cx="130" cy="460" r="5"/><circle cx="1070" cy="440" r="5"/>
+      </g>
+      <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="var(--bg-line)" stroke="none">
+        <text x="190" y="128">SELECT * FROM ideas;</text>
+        <text x="880" y="590">01001100 01000001</text>
+      </g>
+    </svg>
+  </div>
+
+  <h1 class="word" aria-label="Andrés Galeano">
+    <span class="line"><span style="--i:0">A</span><span style="--i:1">N</span><span style="--i:2">D</span><span style="--i:3">R</span><span style="--i:4">É</span><span style="--i:5">S</span></span>
+    <span class="line"><span style="--i:6">G</span><span style="--i:7">A</span><span style="--i:8">L</span><span style="--i:9">E</span><span style="--i:10">A</span><span style="--i:11">N</span><span style="--i:12">O</span></span>
+  </h1>
+
+  <nav class="nav" aria-label="Principal">
+    <a class="brand" href="#inicio">
+      <span class="logo" aria-hidden="true">AG</span>
+      <span class="tagline">Cloud Engineer · AWS · Linux · Python</span>
+    </a>
+    <div class="links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#ciberseguridad">Seguridad</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Stack</a>
+      <a class="cta" href="#contacto">Hablemos</a>
+      <button class="menu-btn" aria-label="Abrir menú">☰</button>
+    </div>
+  </nav>
+
+  <p class="micro l">Cloud · Datos · DevOps · Seguridad</p>
+  <p class="micro r">Baja al lakehouse ↓</p>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>AWS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Data Engineering</span><i>✦</i><span>Apache Spark</span><i>✦</i><span>Iceberg</span><i>✦</i><span>DevOps</span><i>✦</i><span>Ciberseguridad</span><i>✦</i><span>Python</span><i>✦</i><span>IA Generativa</span><i>✦</i><span>AWS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Data Engineering</span><i>✦</i><span>Apache Spark</span><i>✦</i><span>Iceberg</span><i>✦</i><span>DevOps</span><i>✦</i><span>Ciberseguridad</span><i>✦</i><span>Python</span><i>✦</i><span>IA Generativa</span><i>✦</i></div></div>
+
+<!-- Gato animado: viaja por la página con física de muelles, camina, parpadea, mira al ratón,
+     saca objetos de cada sección -->
+<div class="mascot" id="mascot" role="img" aria-label="Mascota: gato negro con hoodie tejido negro con capucha, cadena dorada y tenis verde neón">
+  <div class="contact" id="contact"></div>
+  <div class="rig" id="rig">
+    <div class="rig-inner">
+      <img class="body" src="gato-cuerpo.webp" alt="" draggable="false">
+      <div class="head" id="head">
+        <div class="head-inner">
+          <img src="gato-cabeza.webp" alt="" draggable="false">
+          <span class="lid l"></span><span class="lid r"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="props" id="props" aria-hidden="true">
+    <div class="prop-set" data-for="sobre-mi"><span class="prop" style="--px:82;--py:6;--d:0;--rot:0deg"><span class="bubble c-w">¡Hola!</span></span><span class="prop" style="--px:92;--py:34;--d:1;--rot:0deg"><span class="tile c-p"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span></span></div>
+    <div class="prop-set" data-for="ciberseguridad"><span class="prop" style="--px:80;--py:8;--d:0;--rot:0deg"><span class="tile c-g"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span></span><span class="prop" style="--px:96;--py:36;--d:1;--rot:0deg"><span class="bubble c-y">TOP 2%</span></span></div>
+    <div class="prop-set" data-for="proyectos"><span class="prop" style="--px:62;--py:44;--d:0;--rot:0deg"><span class="tablet"><span class="t-head">SECOP II · Lakehouse</span><svg viewBox="0 0 120 56" aria-hidden="true"><rect x="4" y="30" width="14" height="22" fill="#0000FF"/><rect x="24" y="18" width="14" height="34" fill="#FF007F"/><rect x="44" y="24" width="14" height="28" fill="#0000FF"/><rect x="64" y="8" width="14" height="44" fill="#39FF14" stroke="#000" stroke-width="2"/><rect x="84" y="20" width="14" height="32" fill="#0000FF"/><path d="M2 53H118" stroke="#000" stroke-width="3"/></svg><span class="t-num">5,7M contratos</span></span></span><span class="prop" style="--px:96;--py:16;--d:1;--rot:0deg"><span class="bubble c-y">0,30 USD/mes</span></span></div>
+    <div class="prop-set" data-for="educacion"><span class="prop" style="--px:80;--py:4;--d:0;--rot:0deg"><span class="tile c-b"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></span></span><span class="prop" style="--px:98;--py:32;--d:1;--rot:0deg"><span class="bubble c-w">+3 diplomados</span></span></div>
+    <div class="prop-set" data-for="certificaciones"><span class="prop" style="--px:80;--py:6;--d:0;--rot:0deg"><span class="tile c-y"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="15" r="5"/><path d="M8 3l4 7 4-7"/></svg></span></span><span class="prop" style="--px:96;--py:32;--d:1;--rot:0deg"><span class="bubble c-p">×7</span></span></div>
+    <div class="prop-set" data-for="contacto"><span class="prop" style="--px:82;--py:10;--d:0;--rot:0deg"><span class="bubble c-w">¡Hablemos!</span></span><span class="prop" style="--px:-84;--py:26;--d:1;--rot:0deg"><span class="tile c-g"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span></span></div>
+  </div>
+</div>
+
+<!-- data-cat: x en vw desde el centro, y en vh (+ abajo), escala, giro en grados. data-cat-m: móvil.
+     data-cat-mode: stand | on (encima de data-cat-ref) | peek (asoma la cabeza tras data-cat-ref) | edge (asoma desde abajo) | hang (colgado) -->
+<section class="sec left p-yellow" id="sobre-mi" data-cat="22,-2,.74,0" data-cat-m="35,3,.26,0">
+  <div class="reveal">
+    <span class="num">[ 01 ] Sobre mí</span>
+    <h2 class="title">Hola, soy Andrés.</h2>
+    <p class="big">Cloud Engineer: construyo <em>sistemas en la nube seguros y baratos de operar</em>, de los datos a la infraestructura.</p>
+    <p class="lead">Ingeniero de Sistemas (terminación de materias) y estudiante de <strong>Ingeniería de Datos e IA</strong>. Practico ciberseguridad desde 2023 y complemento la carrera con diplomados y certificaciones en nube, datos e IA. Me gusta trabajar en equipo y llevar las ideas hasta algo que funcione. Busco <strong>prácticas o un rol junior en Cloud, Data Engineering o DevOps</strong> (híbrido o remoto).</p>
+    <ul class="chips tags">
+      <li>AWS</li><li>Linux</li><li>Python</li><li>DevOps</li><li>Seguridad en la nube</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec right p-white" id="proyectos" data-cat="-31,-2,.66,0" data-cat-m="-35,3,.26,0">
+  <div>
+    <div class="reveal"><span class="num">[ 02 ] Proyectos</span><h2 class="title">Proyectos</h2></div>
+    <div class="cards">
+      <article class="card feature reveal" id="destacado">
+        <span class="meta">Destacado · Proyecto integrador en equipo · ago – nov 2026</span>
+        <h3>Lakehouse de contratación pública (SECOP II)</h3>
+        <p>Pipeline en AWS con arquitectura Medallion que procesa más de <strong>5,7 millones de contratos públicos</strong> de SECOP II desde 2015.</p>
+        <ul class="bullets">
+          <li>Ingesta con Lambda + Step Functions cada semana, Glue (Spark) sobre Apache Iceberg y consultas con Athena.</li>
+          <li>Índice de patrones irregulares con 9 alertas por contrato y análisis frente a la Ley de Garantías 2026.</li>
+          <li>Terraform, CI/CD con GitHub Actions, IAM de mínimo privilegio y web en S3 + CloudFront por <strong>0,30 USD al mes</strong>.</li>
+        </ul>
+        <ul class="chips"><li>AWS</li><li>Spark</li><li>Iceberg</li><li>Terraform</li><li>GitHub Actions</li><li>Python</li></ul>
+        <a class="repo" href="https://d48p8jbrfjaba.cloudfront.net/" target="_blank" rel="noopener">Ver resultados en vivo →</a>
+      </article>
+      <div class="cards compact">
+        <article class="card reveal"><span class="meta">U. de La Sabana · 2026</span><h3>PricePulse-AI</h3>
+          <p>Análisis de precios en e-commerce con agentes de IA generativa.</p>
+          <ul class="chips"><li>CrewAI</li><li>NVIDIA NIM</li><li>n8n</li><li>Docker</li></ul>
+          <a class="repo" href="https://github.com/AndresF-GaleanoT/pricepulse-ai" target="_blank" rel="noopener">Ver repositorio →</a></article>
+        <article class="card reveal"><span class="meta">NASA Space Apps · nov 2026</span><h3>MarsWalk Map</h3>
+          <p>Visor para planear caminatas en Marte con datos de NASA en vivo y un HUD según los límites de Artemis III.</p>
+          <ul class="chips"><li>NASA APIs</li><li>USGS</li><li>GitHub Pages</li></ul>
+          <a class="repo" href="https://andresf-galeanot.github.io/nasa_hackathon_2026/marswalk/" target="_blank" rel="noopener">Ver demo en vivo →</a></article>
+        <article class="card reveal"><span class="meta">U. Santo Tomás · 2026</span><h3>RetailVision Edge AI</h3>
+          <p>Video de tienda convertido en decisiones de space management: mapas de calor, permanencia y planogramas.</p>
+          <ul class="chips"><li>YOLO pose</li><li>ByteTrack</li><li>React</li></ul>
+          <a class="repo" href="https://github.com/AndresF-GaleanoT/gondola-inteligente" target="_blank" rel="noopener">Ver repositorio →</a></article>
+        <article class="card reveal"><span class="meta">U. Santo Tomás · 2025 – 2026</span><h3>CMS Multiplataforma y PQRS</h3>
+          <p>API REST multipaís con arquitectura hexagonal y una app para gestionar PQRS.</p>
+          <ul class="chips"><li>Express</li><li>Supabase</li><li>PostgreSQL</li></ul>
+          <a class="repo" href="https://github.com/KarollAmayita/ProyectoIntegradorVr1" target="_blank" rel="noopener">Ver repositorio →</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec left p-pink" id="ciberseguridad" data-cat="24,0,1.35,0" data-cat-m="35,3,.26,0" data-cat-mode="edge">
+  <div>
+    <div class="reveal"><span class="num">[ 03 ] Ciberseguridad</span><h2 class="title">Seguridad práctica</h2></div>
+    <div class="cards compact">
+      <article class="card reveal"><span class="meta">ene 2023 — actualidad</span><h3>TryHackMe · Top 2% mundial</h3>
+        <p>Más de 120 laboratorios de seguridad ofensiva y defensiva.</p></article>
+      <article class="card reveal"><span class="meta">2026</span><h3>Ruta Defending AWS</h3>
+        <p>5 módulos y 23 laboratorios: IAM de mínimo privilegio, hardening de redes, cómputo e integridad de datos.</p></article>
+      <article class="card reveal" style="grid-column:1/-1"><span class="meta">2026 · con Santoto Cybersecurity</span><h3>Google Cloud Security CTF</h3>
+        <p>Operation Cold Room: 18 de 18 retos en 3 horas, puesto 492 de 1.716 equipos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec right p-blue" id="habilidades" data-cat="-24,-2,.7,0" data-cat-m="-35,3,.26,0">
+  <div>
+    <div class="reveal"><span class="num">[ 04 ] Stack</span><h2 class="title">Stack</h2></div>
+    <div class="cards compact">
+      <article class="card reveal"><span class="meta">Cloud</span><h3>AWS</h3>
+        <ul class="chips"><li>S3</li><li>Lambda</li><li>Glue</li><li>Step Functions</li><li>Athena</li><li>EventBridge</li><li>CloudFront</li><li>IAM</li></ul></article>
+      <article class="card reveal"><span class="meta">DevOps</span><h3>Infraestructura</h3>
+        <ul class="chips"><li>Terraform</li><li>Docker</li><li>GitHub Actions</li><li>Git</li><li>Linux</li><li>Bash</li></ul></article>
+      <article class="card reveal"><span class="meta">Datos</span><h3>Data Engineering</h3>
+        <ul class="chips"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>Spark</li><li>Iceberg</li><li>MongoDB</li><li>Databricks</li></ul></article>
+      <article class="card reveal"><span class="meta">Desarrollo e IA</span><h3>Apps y agentes</h3>
+        <ul class="chips"><li>JavaScript</li><li>Node.js</li><li>React</li><li>Supabase</li><li>CrewAI</li><li>YOLO</li><li>n8n</li></ul></article>
+    </div>
+  </div>
+  <ul class="stack-cloud" id="orbit" aria-label="Iconos del stack"><li style="--i:0" title="AWS"><img src="icons/amazonwebservices.svg" alt="AWS" width="40" height="40" loading="lazy"></li><li style="--i:1" title="Amazon S3"><img src="icons/amazons3.svg" alt="Amazon S3" width="40" height="40" loading="lazy"></li><li style="--i:2" title="AWS Lambda"><img src="icons/awslambda.svg" alt="AWS Lambda" width="40" height="40" loading="lazy"></li><li style="--i:3" title="Python"><img src="icons/python.svg" alt="Python" width="40" height="40" loading="lazy"></li><li style="--i:4" title="PostgreSQL"><img src="icons/postgresql.svg" alt="PostgreSQL" width="40" height="40" loading="lazy"></li><li style="--i:5" title="Apache Spark"><img src="icons/apachespark.svg" alt="Apache Spark" width="40" height="40" loading="lazy"></li><li style="--i:6" title="Databricks"><img src="icons/databricks.svg" alt="Databricks" width="40" height="40" loading="lazy"></li><li style="--i:7" title="MongoDB"><img src="icons/mongodb.svg" alt="MongoDB" width="40" height="40" loading="lazy"></li><li style="--i:8" title="Terraform"><img src="icons/terraform.svg" alt="Terraform" width="40" height="40" loading="lazy"></li><li style="--i:9" title="Docker"><img src="icons/docker.svg" alt="Docker" width="40" height="40" loading="lazy"></li><li style="--i:10" title="GitHub Actions"><img src="icons/githubactions.svg" alt="GitHub Actions" width="40" height="40" loading="lazy"></li><li style="--i:11" title="Git"><img src="icons/git.svg" alt="Git" width="40" height="40" loading="lazy"></li><li style="--i:12" title="Linux"><img src="icons/linux.svg" alt="Linux" width="40" height="40" loading="lazy"></li><li style="--i:13" title="Bash"><img src="icons/gnubash.svg" alt="Bash" width="40" height="40" loading="lazy"></li><li style="--i:14" title="JavaScript"><img src="icons/javascript.svg" alt="JavaScript" width="40" height="40" loading="lazy"></li><li style="--i:15" title="Node.js"><img src="icons/nodedotjs.svg" alt="Node.js" width="40" height="40" loading="lazy"></li><li style="--i:16" title="React"><img src="icons/react.svg" alt="React" width="40" height="40" loading="lazy"></li><li style="--i:17" title="Supabase"><img src="icons/supabase.svg" alt="Supabase" width="40" height="40" loading="lazy"></li><li style="--i:18" title="n8n"><img src="icons/n8n.svg" alt="n8n" width="40" height="40" loading="lazy"></li></ul>
+</section>
+
+<section class="sec left p-green" id="educacion" data-cat="22,-2,.74,0" data-cat-m="35,3,.26,0">
+  <div>
+    <div class="reveal"><span class="num">[ 05 ] Educación</span><h2 class="title">Educación</h2></div>
+    <div class="cards compact">
+      <article class="card reveal"><span class="meta">2023 — 2026 · Terminación de materias</span><h3>Ingeniería de Sistemas</h3><p class="org">U. Santo Tomás, Tunja</p></article>
+      <article class="card reveal"><span class="meta">ago 2026 — ago 2028 · Doble programa</span><h3>Ingeniería de Datos e IA</h3><p class="org">U. Santo Tomás, Tunja</p></article>
+      <article class="card reveal"><span class="meta">ago 2026 — ago 2027</span><h3>Especialización en Ciencia de Datos</h3><p class="org">U. Santo Tomás, Tunja</p>
+        <p>Estadística, machine learning y visualización.</p></article>
+      <article class="card reveal"><span class="meta">Diplomados</span><h3>Formación complementaria</h3>
+        <p>Arquitectura de Software e IA Generativa: Prompts y Agentes (U. de La Sabana) · Data Science en People Analytics (U. del Rosario) · Excel (U. EAN).</p></article>
+    </div>
+    <p class="lead reveal" style="margin-top:22px">Idiomas: español nativo · inglés A2–B1, con lectura fluida de documentación técnica.</p>
+  </div>
+</section>
+
+<section class="sec right p-white" id="certificaciones" data-cat="-22,-2,.72,0" data-cat-m="-35,3,.26,0">
+  <div>
+    <div class="reveal"><span class="num">[ 06 ] Certificaciones</span><h2 class="title">Certificados</h2></div>
+    <div class="cards compact">
+      <article class="card reveal"><span class="meta">CertiProf · nov 2026</span><h3>AI Agent Manager (AIAM)</h3></article>
+      <article class="card reveal"><span class="meta">Databricks · nov 2026</span><h3>Databricks Fundamentals · AI Agent Fundamentals</h3></article>
+      <article class="card reveal"><span class="meta">DataCamp · oct 2026</span><h3>Python Data Associate</h3></article>
+      <article class="card reveal"><span class="meta">MongoDB · nov 2026</span><h3>MongoDB: conceptos y arquitectura</h3></article>
+      <article class="card reveal"><span class="meta">Código Facilito · sep 2026</span><h3>Curso Profesional de Docker</h3></article>
+      <article class="card reveal"><span class="meta">Forage · oct 2026</span><h3>BCG GenAI Job Simulation</h3></article>
+    </div>
+    <article class="card reveal" id="reconocimientos" style="margin-top:14px"><span class="meta">Reconocimientos 2026</span><h3>Comunidad y competencias</h3>
+      <ul class="bullets">
+        <li>Participante, NASA Space Apps Challenge 2026.</li>
+        <li>Google Cloud Security Community CTF: 18/18 retos.</li>
+        <li>Top 2% mundial en TryHackMe.</li>
+        <li>BoyaConf 2026 (Boyacá Dev) y Cumbre Internacional 5.0 CI3S Colombia 2026.</li>
+      </ul></article>
+  </div>
+</section>
+
+<section class="sec final p-yellow" id="contacto" data-cat="0,0,.44,0" data-cat-m="0,4,.36,0">
+  <div class="reveal">
+    <span class="num">[ 07 ] Contacto</span>
+    <h2 class="title">¿Construimos algo en la nube?</h2>
+    <p class="lead">Busco prácticas o un rol junior en Cloud, Data Engineering o DevOps, híbrido o remoto. Escríbeme por LinkedIn o revisa mi código en GitHub.</p>
+    <div class="actions">
+      <a class="btn solid" href="https://www.linkedin.com/in/andres-galeano-dev" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn line" href="https://github.com/AndresF-GaleanoT" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn line" href="cv-andres-galeano.pdf" download>Descargar CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Andrés Felipe Galeano Téllez · Bogotá, Colombia</footer>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Wordmark al ancho exacto
+  (function(){
+    const word = document.querySelector('.word');
+    const fit = () => {
+      word.style.fontSize = '100px';
+      const mobile = innerWidth < 768;
+      const target = word.parentElement.clientWidth * (mobile ? 0.9 : 0.54);
+      const widest = Math.max(...[...word.querySelectorAll('.line')].map(l => l.scrollWidth));
+      // llena el ancho, pero cada línea mide como mucho el 20 % del alto del hero
+      word.style.fontSize = Math.min(100 * target / widest, word.parentElement.clientHeight * (mobile ? 0.14 : 0.26), 360) + 'px';
+      word.parentElement.style.setProperty('--word-size', word.style.fontSize);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
+    addEventListener('resize', fit);
+  })();
+
+  // Aparición de bloques al hacer scroll
+  (function(){
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el => {
+      const sib = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+      el.style.transitionDelay = sib.indexOf(el) * 90 + 'ms';
+      io.observe(el);
+    });
+  })();
+
+  // ================= Motor de animación del gato =================
+  // Todo corre en un solo requestAnimationFrame con muelles amortiguados:
+  // el scroll fija el destino y el gato lo persigue con inercia.
+  const cat = document.getElementById('mascot');
+  const rig = document.getElementById('rig');
+  const head = document.getElementById('head');
+  const shadow = document.getElementById('contact');
+  const propsEl = document.getElementById('props');
+  const hero = document.querySelector('.hero');
+  const orbit = document.getElementById('orbit');
+  const orbitIcons = [...orbit.children];
+  const sets = Object.fromEntries([...document.querySelectorAll('.prop-set')].map(el => [el.dataset.for, el]));
+  const stops = [...document.querySelectorAll('[data-cat]')];
+  const ease = t => t * t * (3 - 2 * t);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let pts = [];
+  // Suelo: al final de la página el gato se apoya en el borde inferior del último panel
+  let baseBottom = 0;
+  const measureFloor = () => { baseBottom = parseFloat(getComputedStyle(cat).bottom) || 0; };
+  measureFloor(); addEventListener('resize', measureFloor);
+  const measure = () => {
+    const mobile = innerWidth < 768, tablet = !mobile && innerWidth < 1100;
+    pts = stops.map((el, i) => ({
+      id: el.id,
+      at: i === 0 ? 0 : el.getBoundingClientRect().top + scrollY - innerHeight * 0.35,
+      v: (mobile && el.dataset.catM ? el.dataset.catM : el.dataset.cat).split(',').map(Number)
+        .map((n, k) => k === 2 && tablet ? n * (el.dataset.catMode === 'edge' ? .66 : .9) : n),
+      // postura: stand (de pie), on (encima de un elemento), peek (solo la cabeza asoma tras un elemento),
+      // edge (solo la cabeza asoma desde el borde inferior de la pantalla), hang (colgado boca abajo)
+      mode: mobile ? 'stand' : (el.dataset.catMode || 'stand'),
+      ref: !mobile && el.dataset.catRef ? document.querySelector(el.dataset.catRef) : null
+    }));
+  };
+  const HEAD = .27;                       // parte de la imagen que ocupa la cabeza
+  const live = p => {
+    const [x0, y0, sc, r0] = p.v;
+    const H = cat.offsetHeight * sc;       // alto real del gato con su escala
+    const groundY = innerHeight - baseBottom;
+    // asomado desde abajo: se ve la cabeza completa con el cuello y la cadena (40 % de arriba)
+    if (p.mode === 'edge') return [x0, (H * (1 - .40)) / innerHeight * 100, sc, 0];
+    if (!p.ref) return p.v;
+    const r = p.ref.getBoundingClientRect();
+    // asomado: lado derecho del elemento (los títulos van alineados a la izquierda); encima: según el lado
+    const fx = p.mode === 'peek' ? .86 : (x0 > 0 ? .82 : .18);
+    const x = (r.left + r.width * fx - innerWidth / 2) / innerWidth * 100;
+    const feet = p.mode === 'peek' ? r.top + H * (1 - HEAD + .02) : r.top + 4;
+    return [x, (feet - groundY) / innerHeight * 100, sc, r0];
+  };
+  // Destino según el scroll: estacionado en una sección o de camino a la siguiente
+  const target = () => {
+    const y = scrollY, span = innerHeight * 0.6;
+    let v = live(pts[0]), id = pts[0].id, mode = pts[0].mode, moving = false;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const next = pts[i + 1];
+      if (y >= next.at) { v = live(next); id = next.id; mode = next.mode; continue; }
+      const start = next.at - span;
+      if (y > start) {
+        const t = ease((y - start) / span), a = live(pts[i]), b = live(next);
+        v = a.map((n, k) => n + (b[k] - n) * t);
+        moving = true;
+      } else { v = live(pts[i]); id = pts[i].id; mode = pts[i].mode; }
+      break;
+    }
+    return { v, id, mode, moving };
+  };
+  // Muelle amortiguado (Euler semi-implícito)
+  const spring = (o, k, goal, stiff, damp, dt) => {
+    o['v' + k] += ((goal - o[k]) * stiff - o['v' + k] * damp) * dt;
+    o[k] += o['v' + k] * dt;
+  };
+
+  const S = { x:0, y: reduce ? 0 : 40, s: reduce ? 1 : .9, r:0, vx:0, vy:0, vs:0, vr:0,
+              flip:1, vflip:0, sq:0, vsq:0, head:0, vhead:0, phase:0, walk:0, landed:true };
+  const mouse = { a:0, t:-1e9 };
+  let last = performance.now(), active = null;
+  const lastSec = stops[stops.length - 1];
+
+  const frame = now => {
+    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    const T = target();
+
+    spring(S, 'x', T.v[0], 70, 13, dt);
+    spring(S, 'y', T.v[1], 70, 13, dt);
+    spring(S, 's', T.v[2], 70, 14, dt);
+    spring(S, 'r', T.v[3], 70, 14, dt);
+
+    // Ciclo de caminata guiado por la velocidad real
+    const speed = Math.abs(S.vx);
+    S.walk += (clamp(speed / 40, 0, 1) - S.walk) * Math.min(dt * 10, 1);
+    S.phase += speed * dt * 0.55;
+    const step = Math.sin(S.phase);
+    const bob = -Math.abs(step) * 22 * S.walk;
+    const lean = clamp(S.vx * .12, -9, 9) + step * 3 * S.walk;
+
+    // Se gira (animado) hacia donde camina; quieto mira de frente
+    spring(S, 'flip', S.walk > .25 ? (S.vx < 0 ? -1 : 1) : 1, 140, 17, dt);
+
+    // Aterrizaje: aplastamiento elástico al frenar
+    if (!S.landed && S.walk < .1) { S.vsq += 9; S.landed = true; }
+    if (S.walk > .35) S.landed = false;
+    spring(S, 'sq', 0, 320, 15, dt);
+
+    // Cabeza: sigue al ratón; si no hay ratón, mira alrededor; al caminar cabecea
+    const idle = now - mouse.t > 2500;
+    const look = idle ? Math.sin(now / 1300) * 3.2 + Math.sin(now / 530) * 1.1 : mouse.a;
+    const dir = S.flip < 0 ? -1 : 1;
+    spring(S, 'head', (look * dir - step * 4 * S.walk) * .55, 90, 12, dt);
+
+    const floor = lastSec.getBoundingClientRect().bottom - 14;
+    const feet = innerHeight - baseBottom + S.y * innerHeight / 100;   // dónde quedarían los pies
+    const lift = T.id === lastSec.id || T.moving ? Math.min(0, floor - feet) : 0;
+    cat.style.transform = `translateX(-50%) translate(${S.x}vw, calc(${S.y}vh + ${lift}px)) rotate(${S.r}deg) scale(${S.s})`;
+    rig.style.transform = `translateY(${bob}px) rotate(${lean}deg) scale(${S.flip * (1 + S.sq * .06)}, ${1 - S.sq * .08})`;
+    head.style.transform = `rotate(${S.head}deg)`;
+    const standing = (T.mode === 'stand' || T.mode === 'on' || T.moving) && Math.abs(S.r) < 20;
+    shadow.style.transform = `scale(${1 + bob / 90}, ${1 + bob / 140})`;
+    shadow.style.opacity = standing ? clamp(1 + bob / 55, .3, 1) : 0;
+
+    // Objetos de la sección: salen al estacionarse, se esconden al caminar
+    const on = T.moving || S.walk > .2 || !(T.mode === 'stand' || T.mode === 'on') ? null : T.id;
+    if (on !== active) {
+      if (active && sets[active]) sets[active].classList.remove('on');
+      if (on && sets[on]) { propsEl.style.setProperty('--side', T.v[0] < -1 ? -1 : 1); sets[on].classList.add('on'); }
+      active = on;
+    }
+
+    // Objetos visibles: si alguno se sale de la ventana, se corre hacia dentro
+    if (active && sets[active] && !T.moving) {
+      sets[active].querySelectorAll('.prop').forEach(pr => {
+        const r = pr.getBoundingClientRect(), m = 16;
+        let fix = r.left < m ? m - r.left : (r.right > innerWidth - m ? innerWidth - m - r.right : 0);
+        if (Math.abs(fix) > .5) {
+          const cur = parseFloat(pr.style.getPropertyValue('--nudge')) || 0;
+          pr.style.setProperty('--nudge', cur + fix / Math.max(S.s, .1) + 'px');
+        }
+      });
+    }
+
+    // Iconos del stack en órbita alrededor del gato (dos anillos, en sentidos opuestos, con profundidad)
+    const orbitOn = innerWidth >= 1100 && T.id === 'habilidades' && !T.moving;
+    orbit.classList.toggle('show', orbitOn);
+    if (orbitOn || orbit.classList.contains('show')) {
+      const c = cat.getBoundingClientRect();
+      const cx = c.left + c.width / 2, cy = c.top + c.height / 2, h = c.height;
+      orbitIcons.forEach((li, i) => {
+        const outer = i >= 10, k = outer ? i - 10 : i, n = outer ? orbitIcons.length - 10 : 10;
+        const ang = now / 1000 * (outer ? -.32 : .45) + k * Math.PI * 2 / n;
+        const rx = h * (outer ? .62 : .42), ry = rx * .36;
+        const depth = Math.sin(ang);                       // >0 delante, <0 detrás
+        const sc = .78 + .32 * (depth + 1) / 2;
+        li.style.transform = `translate(${cx + Math.cos(ang) * rx - 28}px, ${cy + depth * ry - 28}px) scale(${sc})`;
+        li.style.zIndex = depth > 0 ? 3 : 0;
+      });
+    }
+
+    if (!reduce) {
+      const y = Math.min(scrollY, innerHeight);
+      hero.style.setProperty('--wy', y * .25 + 'px');
+      hero.style.setProperty('--tsy', y * .1 + 'px');
+    }
+    requestAnimationFrame(frame);
+  };
+  measure();
+  addEventListener('resize', measure);
+  addEventListener('load', measure);
+  requestAnimationFrame(t => { last = t; frame(t); });
+
+  // Saltito al pasar por un botón
+  document.querySelectorAll('.cta, .btn').forEach(el => el.addEventListener('pointerenter', () => {
+    S.vy -= 55; S.vsq -= 5;
+  }));
+
+  // ---- Parpadeo (a veces doble) ----
+  (function(){
+    const blink = () => {
+      head.classList.add('blink');
+      setTimeout(() => head.classList.remove('blink'), 140);
+      if (Math.random() < .3) setTimeout(() => { head.classList.add('blink'); setTimeout(() => head.classList.remove('blink'), 120); }, 300);
+      setTimeout(blink, 2200 + Math.random() * 3200);
+    };
+    setTimeout(blink, 1500);
+  })();
+
+  // ---- La cabeza sigue al ratón ----
+  addEventListener('pointermove', e => {
+    const r = cat.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+    const dy = (e.clientY - (r.top + r.height * .15)) / innerHeight;
+    mouse.a = clamp(dx * 16 + dy * 4, -8, 8);
+    mouse.t = performance.now();
+    if (!reduce) hero.style.setProperty('--tx', -(e.clientX / innerWidth - .5) * 8 + 'px');
+  });
+
+</script>
+</body>
+</html>
