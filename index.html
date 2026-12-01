@@ -36,7 +36,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Andrés Galeano", "alternateName": ["Andrés Galeano · Cloud & Data Engineer", "Andrés Felipe Galeano Téllez"], "url": "https://andres-f-galeano-t-github-io-theta.vercel.app/", "inLanguage": "es"}</script>
 <link rel="preload" href="fonts/SpaceGrotesk-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fuentes.css">
-<link rel="preload" href="gato-cuerpo.webp" as="image" type="image/webp">
+<link rel="preload" href="gato/cara-sin-ojos.webp" as="image" type="image/webp">
+<link rel="preload" href="gato/torso.webp" as="image" type="image/webp">
 <style>
   :root{
     --page:#0B0B0F;
@@ -97,26 +98,44 @@
 
   /* ================= Gato animado =================
      .mascot  posición en la página (la mueve un motor de muelles en JS)
-     .rig     pasos, inclinación, giro y aplastamiento
-     .head    cabeza con párpados · .props objetos de cada sección junto al gato */
+     .rig     salto, inclinación y aplastamiento
+     .leg     piernas independientes con tenis articulado · .hips tapa la unión bajo el hoodie
+     .torso   hoodie + cadena + cabeza: respira y balancea el peso con los pies quietos
+     .head    cabeza con orejas, ojos y párpados · .props objetos de cada sección junto al gato */
   .mascot{position:fixed;left:50%;bottom:calc(var(--gutter) + 2vh);z-index:1;
     height:min(84vh, 880px);aspect-ratio:808/1906;pointer-events:none;will-change:transform;
     transform-origin:50% 100%;transform:translateX(-50%);container-type:inline-size}
   .rig{position:relative;width:100%;height:100%;container-type:inline-size;transform-origin:50% 100%;will-change:transform}
-  .rig-inner{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite;
-    filter:drop-shadow(0 26px 34px rgba(0,0,30,.3))}
-  .rig img{position:absolute;left:0;top:0;width:100%;user-select:none}
-  .rig .body{height:100%}
+  .rig-inner{position:absolute;inset:0}
+  .rig-inner::before{content:"";position:absolute;inset:8% -14% -4%;background:radial-gradient(closest-side,rgba(0,0,30,.3),rgba(0,0,30,.16) 55%,rgba(0,0,30,0))}
+  .rig img{position:absolute;user-select:none}
+  /* Capas (carpeta gato/): posición y eje de giro de cada una, en % de su contenedor */
+  .k-tenis-izq{left:3.22%;top:83.89%;width:40.97%;height:15.84%;transform-origin:57.1% 18.5%}
+  .k-tenis-der{left:54.70%;top:83.79%;width:41.34%;height:15.95%;transform-origin:45.2% 19.1%}
+  .k-pierna-izq{left:14.36%;top:63.17%;width:35.77%;height:24.61%;transform-origin:55.0% 0.2%}
+  .k-pierna-der{left:49.88%;top:63.17%;width:35.40%;height:24.61%;transform-origin:45.5% 0.2%}
+  .k-cadera{left:19.93%;top:62.38%;width:60.02%;height:3.67%;transform-origin:50.1% 22.9%}
+  .k-cadena{left:34.28%;top:27.02%;width:31.56%;height:11.02%;transform-origin:49.8% -1.4%}
+  .k-torso{left:0.00%;top:23.40%;width:100.00%;height:39.87%;transform-origin:50.0% 99.9%}
+  .k-oreja-izq{left:16.83%;top:0.00%;width:21.41%;height:44.27%;transform-origin:85.0% 45.2%}
+  .k-oreja-der{left:62.13%;top:0.19%;width:20.92%;height:44.08%;transform-origin:14.8% 44.9%}
+  .k-cara{left:13.12%;top:12.23%;width:73.89%;height:87.77%;transform-origin:49.9% 92.3%}
+  .torso{position:absolute;inset:0;transform-origin:50% 63%;will-change:transform}
+  /* Caminata: ciclo de 52 fotogramas a partir de Canva (gato/caminata-2.webp); en reposo se ven las capas */
+  .rest{position:absolute;inset:0;transition:opacity .09s}
+  .walk{position:absolute;left:-11.6%;top:-1.6%;width:129%;height:102.9%;opacity:0;transform-origin:47.8% 50%;transition:opacity .14s .07s;will-change:transform}
+  .walking .rest{opacity:0;visibility:hidden;transition:opacity .14s .07s, visibility 0s .22s}
+  .walking .walk{opacity:1;transition:opacity .09s}
+  .leg{position:absolute;inset:0;will-change:transform}
+  .leg.l{transform-origin:34% 63%}
+  .leg.r{transform-origin:66% 63%}
+  .shoe,.chain,.ear{will-change:transform}
   .contact{position:absolute;left:19%;bottom:-1.6%;width:62%;height:4.4%;border-radius:50%;
     background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));will-change:transform,opacity}
 
   .head{position:absolute;left:0;top:0;width:100%;height:27.02%;transform-origin:50% 93.2%;will-change:transform}
   .head-inner{position:absolute;inset:0}
-  .head img{height:100%}
-  .lid{position:absolute;top:59.2%;width:13.6%;height:12.4%;border-radius:50%;background:linear-gradient(#25232a,#3b3b3e);
-    transform:scaleY(0);transform-origin:50% 0;transition:transform .07s ease-in}
-  .lid.l{left:29.46%}.lid.r{left:55.82%}
-  .blink .lid{transform:scaleY(1.05)}
+  .eyes{position:absolute;inset:0;width:100%;height:100%}
 
   /* Objetos por sección: aparecen con pop elástico cuando el gato se estaciona */
   .props{position:absolute;inset:0;--side:1}
@@ -126,7 +145,7 @@
     font-family:var(--mono);font-weight:500;font-size:9.5cqw;color:#000;line-height:1}
   .prop-set.on .prop{scale:1;opacity:1;
     transition:scale .65s cubic-bezier(.3,1.75,.45,1) calc(var(--d,0) * 110ms + 150ms), opacity .2s calc(var(--d,0) * 110ms + 150ms)}
-  .prop>*{animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--d,0) * -.8s)}
+  .prop-set.on .prop>*{animation:float 3.4s ease-in-out infinite;animation-delay:calc(var(--d,0) * -.8s)}
   .bubble{display:block;background:#fff;border:.7cqw solid #000;border-radius:6cqw;padding:3cqw 5cqw;
     box-shadow:1.8cqw 1.8cqw 0 #000;white-space:nowrap}
   .tile{display:grid;place-items:center;width:28cqw;height:28cqw;border:.7cqw solid #000;border-radius:6cqw;
@@ -137,8 +156,7 @@
   .tablet svg{width:100%;height:auto;display:block}
   .t-head{font-size:5.5cqw;color:#0000FF}
   .t-num{font-family:var(--body);font-weight:700;font-size:9cqw;letter-spacing:-.02em}
-  .prop-set.on .tablet{animation:pullout .7s cubic-bezier(.3,1.6,.45,1) .15s both}
-  @keyframes pullout{from{transform:translate(18cqw,24cqw) rotate(18deg) scale(.4)}to{transform:none}}
+  .prop-set.on .prop>.tablet{animation:pullout .7s cubic-bezier(.3,1.6,.45,1) .15s both}
   /* Iconos del stack: orbitan alrededor del gato en escritorio, cuadrícula en móvil */
   .stack-cloud{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
   .stack-cloud li{width:56px;height:56px;display:grid;place-items:center;background:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000}
@@ -152,17 +170,10 @@
   }
   .c-y{background:#CCFF00}.c-p{background:#FF007F}.c-g{background:#39FF14}.c-w{background:#fff}.c-b{background:#0000FF;color:#fff}
   .c-b svg{stroke:#fff}
-  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--rot,0deg))}50%{transform:translateY(-3cqw) rotate(calc(var(--rot,0deg) * -1))}}
   @media (max-width:1100px){ .prop{left:calc(50% + var(--side) * var(--px) * .5% + var(--nudge,0px))} }
   /* Tabletas: gato más bajo para que él y sus objetos quepan en el panel */
   @media (min-width:768px) and (max-width:1100px){ .mascot{height:min(64vh,640px)} .prop{font-size:8cqw} }
 
-  @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,.988)}}
-  @keyframes tilt{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}28%{transform:rotate(-3deg)}
-    55%{transform:rotate(2.5deg)}62%{transform:rotate(2.5deg)}80%{transform:rotate(0)}}
-  @keyframes land{0%{transform:scale(1.04,.9)}60%{transform:scale(.98,1.03)}100%{transform:none}}
-  @keyframes glow{0%,100%{opacity:.6}50%{opacity:1}}
-  @keyframes caret{50%{opacity:0}}
 
   /* ================= Paneles de color ================= */
   .sec{position:relative;min-height:100svh;margin-top:var(--gutter);display:grid;align-items:center;
@@ -252,9 +263,6 @@
     .word span,.nav,.micro{animation:fade .8s ease both}
     .reveal{transform:none}
   }
-  @keyframes rise{from{transform:translateY(40%);opacity:0;filter:blur(14px)}to{transform:none;opacity:1;filter:blur(0)}}
-  @keyframes pop{from{opacity:0}to{opacity:1}}
-  @keyframes fade{from{opacity:0}to{opacity:1}}
 
   @media (max-width:1100px){ .stats{grid-template-columns:repeat(2,1fr)} .compact{grid-template-columns:1fr} }
   @media (max-width:767px){
@@ -318,13 +326,12 @@
   .bubble,.tile{border-radius:0}
 
   /* Marquesina */
-  .marquee{position:relative;z-index:2;margin-top:calc(var(--gutter) + 8px);background:#000;color:#fff;border:var(--b);
+  .marquee{position:relative;z-index:0;margin-top:calc(var(--gutter) + 8px);background:#000;color:#fff;border:var(--b);
     box-shadow:var(--hard);overflow:hidden;white-space:nowrap;font-family:var(--body);font-weight:700;text-transform:uppercase;
     font-size:clamp(20px,3vw,40px);letter-spacing:-.02em;padding:14px 0}
   .marquee .track{display:inline-flex;gap:0;animation:marquee 28s linear infinite}
   .marquee span{padding:0 22px}
   .marquee i{font-style:normal;color:#39FF14}
-  @keyframes marquee{to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.marquee .track{animation-duration:70s}}
 
   footer{position:relative;z-index:2;background:#000;color:#fff;border:var(--b);margin-top:calc(var(--gutter) + 8px);font-size:12px;padding:18px}
@@ -428,19 +435,47 @@
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>AWS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Data Engineering</span><i>✦</i><span>Apache Spark</span><i>✦</i><span>Iceberg</span><i>✦</i><span>DevOps</span><i>✦</i><span>Ciberseguridad</span><i>✦</i><span>Python</span><i>✦</i><span>IA Generativa</span><i>✦</i><span>AWS</span><i>✦</i><span>Terraform</span><i>✦</i><span>Data Engineering</span><i>✦</i><span>Apache Spark</span><i>✦</i><span>Iceberg</span><i>✦</i><span>DevOps</span><i>✦</i><span>Ciberseguridad</span><i>✦</i><span>Python</span><i>✦</i><span>IA Generativa</span><i>✦</i></div></div>
 
-<!-- Gato animado: viaja por la página con física de muelles, camina, parpadea, mira al ratón,
-     saca objetos de cada sección -->
-<div class="mascot" id="mascot" role="img" aria-label="Mascota: gato negro con hoodie tejido negro con capucha, cadena dorada y tenis verde neón">
+<!-- Gato animado: viaja por la página con física de muelles, camina moviendo las piernas, parpadea,
+     sigue al ratón con los ojos, mueve las orejas y saca objetos de cada sección -->
+<div class="mascot" id="mascot">
   <div class="contact" id="contact"></div>
-  <div class="rig" id="rig">
-    <div class="rig-inner">
-      <img class="body" src="gato-cuerpo.webp" alt="" draggable="false">
-      <div class="head" id="head">
-        <div class="head-inner">
-          <img src="gato-cabeza.webp" alt="" draggable="false">
-          <span class="lid l"></span><span class="lid r"></span>
+  <div class="rig" id="rig" role="img" aria-label="Mascota: gato negro con hoodie tejido negro con capucha, cadena dorada y tenis verde neón">
+    <div class="rig-inner" id="rig-inner">
+      <div class="rest">
+      <img class="k-cadera" src="gato/cadera.webp" alt="" draggable="false">
+      <div class="leg l" id="leg-l">
+        <img class="k-pierna-izq" src="gato/pierna-izq.webp" alt="" draggable="false">
+        <img class="shoe k-tenis-izq" id="shoe-l" src="gato/tenis-izq.webp" alt="" draggable="false">
+      </div>
+      <div class="leg r" id="leg-r">
+        <img class="k-pierna-der" src="gato/pierna-der.webp" alt="" draggable="false">
+        <img class="shoe k-tenis-der" id="shoe-r" src="gato/tenis-der.webp" alt="" draggable="false">
+      </div>
+      <div class="torso" id="torso">
+        <img class="k-torso" src="gato/torso.webp" alt="" draggable="false">
+        <img class="chain k-cadena" id="chain" src="gato/cadena.webp" alt="" draggable="false">
+        <div class="head" id="head">
+          <div class="head-inner">
+            <img class="ear k-oreja-izq" id="ear-l" src="gato/oreja-izq.webp" alt="" draggable="false">
+            <img class="ear k-oreja-der" id="ear-r" src="gato/oreja-der.webp" alt="" draggable="false">
+            <img class="k-cara" src="gato/cara-sin-ojos.webp" alt="" draggable="false">
+            <!-- Ojos originales de la ilustración: iris, pupilas móviles y recorte que baja al parpadear -->
+            <svg class="eyes" viewBox="0 0 808 515" aria-hidden="true">
+              <defs>
+                <clipPath id="eye-l"><path class="eye-shape" data-eye="l"/></clipPath>
+                <clipPath id="eye-r"><path class="eye-shape" data-eye="r"/></clipPath>
+                <clipPath id="in-l"><path d="M240 323Q256 315 277 311Q304 309 323 317Q341 323 344 338Q348 350 341 358Q328 367 300 368Q275 368 258 355Q246 341 240 323Z"/></clipPath>
+                <clipPath id="in-r"><path d="M566 323Q550 315 529 311Q502 309 483 317Q465 323 462 338Q458 350 465 358Q478 367 506 368Q531 368 548 355Q560 341 566 323Z"/></clipPath>
+              </defs>
+              <g clip-path="url(#eye-l)"><image href="gato/ojos.webp" x="221" y="289" width="365" height="101"/><g clip-path="url(#in-l)"><image class="pupil" href="gato/pupila-izq.webp" x="269" y="307" width="60" height="65"/></g></g>
+              <g clip-path="url(#eye-r)"><image href="gato/ojos.webp" x="221" y="289" width="365" height="101"/><g clip-path="url(#in-r)"><image class="pupil" href="gato/pupila-der.webp" x="478" y="307" width="58" height="65"/></g></g>
+              <g id="lash" fill="none" stroke="#060607" stroke-width="5" stroke-linecap="round" opacity="0"><path d="M240 330C266 378 344 376 346 348"/><path d="M566 330C540 378 462 376 460 348"/></g>
+            </svg>
+          </div>
         </div>
       </div>
+      </div>
+      <canvas class="walk" id="walk" width="340" height="640" aria-hidden="true"></canvas>
     </div>
   </div>
   <div class="props" id="props" aria-hidden="true">
@@ -455,7 +490,7 @@
 
 <!-- data-cat: x en vw desde el centro, y en vh (+ abajo), escala, giro en grados. data-cat-m: móvil.
      data-cat-mode: stand | on (encima de data-cat-ref) | peek (asoma la cabeza tras data-cat-ref) | edge (asoma desde abajo) | hang (colgado) -->
-<section class="sec left p-yellow" id="sobre-mi" data-cat="22,-2,.74,0" data-cat-m="50,3,.26,0">
+<section class="sec left p-yellow" id="sobre-mi" data-cat="22,-2,.74,0" data-cat-m="50,3,.22,0">
   <div class="reveal">
     <span class="num">[ 01 ] Sobre mí</span>
     <h2 class="title">Hola, soy Andrés.</h2>
@@ -467,7 +502,7 @@
   </div>
 </section>
 
-<section class="sec right p-white" id="proyectos" data-cat="-31,-2,.66,0" data-cat-m="-50,3,.26,0">
+<section class="sec right p-white" id="proyectos" data-cat="-31,-2,.66,0" data-cat-m="-50,3,.22,0">
   <div>
     <div class="reveal"><span class="num">[ 02 ] Proyectos</span><h2 class="title">Proyectos</h2></div>
     <div class="cards">
@@ -511,7 +546,7 @@
   </div>
 </section>
 
-<section class="sec left p-pink" id="ciberseguridad" data-cat="24,0,1.35,0" data-cat-m="50,3,.26,0" data-cat-mode="edge">
+<section class="sec left p-pink" id="ciberseguridad" data-cat="24,0,1.35,0" data-cat-m="50,3,.22,0" data-cat-mode="edge">
   <div>
     <div class="reveal"><span class="num">[ 03 ] Ciberseguridad</span><h2 class="title">Seguridad práctica</h2></div>
     <div class="cards compact">
@@ -525,7 +560,7 @@
   </div>
 </section>
 
-<section class="sec right p-blue" id="habilidades" data-cat="-24,-2,.7,0" data-cat-m="-50,3,.26,0">
+<section class="sec right p-blue" id="habilidades" data-cat="-24,-2,.7,0" data-cat-m="-50,3,.22,0">
   <div>
     <div class="reveal"><span class="num">[ 04 ] Stack</span><h2 class="title">Stack</h2></div>
     <div class="cards compact">
@@ -542,7 +577,7 @@
   <ul class="stack-cloud" id="orbit" aria-label="Iconos del stack"><li style="--i:0" title="AWS"><img src="icons/amazonwebservices.svg" alt="AWS" width="40" height="40" loading="lazy"></li><li style="--i:1" title="Amazon S3"><img src="icons/amazons3.svg" alt="Amazon S3" width="40" height="40" loading="lazy"></li><li style="--i:2" title="AWS Lambda"><img src="icons/awslambda.svg" alt="AWS Lambda" width="40" height="40" loading="lazy"></li><li style="--i:3" title="Python"><img src="icons/python.svg" alt="Python" width="40" height="40" loading="lazy"></li><li style="--i:4" title="PostgreSQL"><img src="icons/postgresql.svg" alt="PostgreSQL" width="40" height="40" loading="lazy"></li><li style="--i:5" title="Apache Spark"><img src="icons/apachespark.svg" alt="Apache Spark" width="40" height="40" loading="lazy"></li><li style="--i:6" title="Databricks"><img src="icons/databricks.svg" alt="Databricks" width="40" height="40" loading="lazy"></li><li style="--i:7" title="MongoDB"><img src="icons/mongodb.svg" alt="MongoDB" width="40" height="40" loading="lazy"></li><li style="--i:8" title="Terraform"><img src="icons/terraform.svg" alt="Terraform" width="40" height="40" loading="lazy"></li><li style="--i:9" title="Docker"><img src="icons/docker.svg" alt="Docker" width="40" height="40" loading="lazy"></li><li style="--i:10" title="GitHub Actions"><img src="icons/githubactions.svg" alt="GitHub Actions" width="40" height="40" loading="lazy"></li><li style="--i:11" title="Git"><img src="icons/git.svg" alt="Git" width="40" height="40" loading="lazy"></li><li style="--i:12" title="Linux"><img src="icons/linux.svg" alt="Linux" width="40" height="40" loading="lazy"></li><li style="--i:13" title="Bash"><img src="icons/gnubash.svg" alt="Bash" width="40" height="40" loading="lazy"></li><li style="--i:14" title="JavaScript"><img src="icons/javascript.svg" alt="JavaScript" width="40" height="40" loading="lazy"></li><li style="--i:15" title="Node.js"><img src="icons/nodedotjs.svg" alt="Node.js" width="40" height="40" loading="lazy"></li><li style="--i:16" title="React"><img src="icons/react.svg" alt="React" width="40" height="40" loading="lazy"></li><li style="--i:17" title="Supabase"><img src="icons/supabase.svg" alt="Supabase" width="40" height="40" loading="lazy"></li><li style="--i:18" title="n8n"><img src="icons/n8n.svg" alt="n8n" width="40" height="40" loading="lazy"></li></ul>
 </section>
 
-<section class="sec left p-green" id="educacion" data-cat="22,-2,.74,0" data-cat-m="50,3,.26,0">
+<section class="sec left p-green" id="educacion" data-cat="22,-2,.74,0" data-cat-m="50,3,.22,0">
   <div>
     <div class="reveal"><span class="num">[ 05 ] Educación</span><h2 class="title">Educación</h2></div>
     <div class="cards compact">
@@ -557,7 +592,7 @@
   </div>
 </section>
 
-<section class="sec right p-white" id="certificaciones" data-cat="-22,-2,.72,0" data-cat-m="-50,3,.26,0">
+<section class="sec right p-white" id="certificaciones" data-cat="-22,-2,.72,0" data-cat-m="-50,3,.22,0">
   <div>
     <div class="reveal"><span class="num">[ 06 ] Certificaciones</span><h2 class="title">Certificados</h2></div>
     <div class="cards compact">
@@ -650,7 +685,18 @@
   let baseBottom = 0;
   const measureFloor = () => { baseBottom = parseFloat(getComputedStyle(cat).bottom) || 0; };
   measureFloor(); addEventListener('resize', measureFloor);
+  // Medidas guardadas: leerlas en cada fotograma obligaría al navegador a recalcular la página
+  const G = { w:1, h:1, cw:1, catW:1, catH:1, bandTop:0, bandH:0, endBottom:0, btnBottom:0, heroUnder:0 };
   const measure = () => {
+    const sy = scrollY, bottom = el => el.getBoundingClientRect().bottom + sy;
+    const bandEl = document.querySelector('.marquee'), bq = bandEl.getBoundingClientRect(), end = stops[stops.length - 1];
+    const wordEl = document.querySelector('.word'), roleEl = document.querySelector('.role');
+    const wy = reduce ? 0 : Math.min(sy, innerHeight) * .25;      // desplazamiento decorativo del nombre
+    Object.assign(G, { w:innerWidth, h:innerHeight, cw:document.documentElement.clientWidth, catW:cat.offsetWidth, catH:cat.offsetHeight,
+      bandTop:bq.top + sy, bandH:bq.height, endBottom:bottom(end),
+      btnBottom:Math.max(...[...end.querySelectorAll('.btn')].map(bottom)),
+      heroUnder:Math.max(bottom(wordEl) - wy, roleEl ? bottom(roleEl) : 0) });
+    measureFloor();
     const mobile = innerWidth < 768, tablet = !mobile && innerWidth < 1100;
     pts = stops.map((el, i) => ({
       id: el.id,
@@ -666,16 +712,24 @@
   const HEAD = .27;                       // parte de la imagen que ocupa la cabeza
   const live = p => {
     const [x0, y0, sc, r0] = p.v;
-    const H = cat.offsetHeight * sc;       // alto real del gato con su escala
+    const H = G.catH * sc;       // alto real del gato con su escala
     const groundY = innerHeight - baseBottom;
     // asomado desde abajo: se ve la cabeza completa con el cuello y la cadena (40 % de arriba)
     if (p.mode === 'edge') return [x0, (H * (1 - .40)) / innerHeight * 100, sc, 0];
     // Hero en móvil: el gato nunca más alto que el espacio libre bajo el nombre
     if (p.id === heroId && innerWidth < 768) {
-      const under = Math.max(word.getBoundingClientRect().bottom, (document.querySelector('.role') || word).getBoundingClientRect().bottom);
-      const free = groundY - (under + 12);
-      const fit = Math.min(sc, free / cat.offsetHeight);
+      const fit = Math.min(sc, (groundY - G.heroUnder - 12) / G.catH);
       return [x0, y0, Math.max(fit, .3), r0];
+    }
+    // Contacto: cabe entero bajo los botones, con las orejas a la vista
+    if (p.id === lastSec.id) {
+      const free = G.endBottom - G.btnBottom - 32;
+      return [x0, y0, clamp(free / G.catH, .2, sc), r0];
+    }
+    // Móvil: pegado al lateral pero siempre entero dentro de la pantalla
+    if (innerWidth < 768) {
+      const max = 50 - (G.catW * sc / 2 + 6) / innerWidth * 100;
+      return [clamp(x0, -max, max), y0, sc, r0];
     }
     if (!p.ref) return p.v;
     const r = p.ref.getBoundingClientRect();
@@ -704,21 +758,71 @@
     return { v, id, mode, moving };
   };
   // Muelle amortiguado (Euler semi-implícito)
+  // (en pasos cortos: igual de suave a 30, 60 o 144 fps, y sin cámara lenta si un fotograma tarda)
   const spring = (o, k, goal, stiff, damp, dt) => {
-    o['v' + k] += ((goal - o[k]) * stiff - o['v' + k] * damp) * dt;
-    o[k] += o['v' + k] * dt;
+    const n = Math.max(1, Math.ceil(dt * 120)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      o['v' + k] += ((goal - o[k]) * stiff - o['v' + k] * damp) * h;
+      o[k] += o['v' + k] * h;
+    }
   };
 
   const S = { x:0, y: reduce ? 0 : 40, s: reduce ? 1 : .9, r:0, vx:0, vy:0, vs:0, vr:0,
-              flip:1, vflip:0, sq:0, vsq:0, head:0, vhead:0, phase:0, walk:0, landed:true };
-  const mouse = { a:0, t:-1e9 };
+              turn:0, vturn:0, sq:0, vsq:0, head:0, vhead:0, gx:0, vgx:0, gy:0, vgy:0,
+              ch:0, vch:0, cy:0, vcy:0, leap:0, vleap:0, air:0, vair:0, earL:0, vearL:0, earR:0, vearR:0, phase:0, walk:0, landed:true };
+  const mouse = { a:0, x:0, y:0, t:-1e9 };
+  const $ = id => document.getElementById(id);
+  const torso = $('torso'), legL = $('leg-l'), legR = $('leg-r'), earL = $('ear-l'), earR = $('ear-r');
+  const shoeL = $('shoe-l'), shoeR = $('shoe-r'), chain = $('chain');
+  // Caminata por fotogramas: se carga después de la página; mientras tanto caminan las capas
+  let leaping = false;
+  const walkCv = $('walk'), walkCtx = walkCv.getContext('2d'), rigInner = $('rig-inner');
+  const small = innerWidth < 768;                 // en móvil, hojas más ligeras
+  const WALK = { n:52, cols:10, w:small ? 200 : 340, h:small ? 376 : 640, ready:false, on:false, dir:1, frame:-1, img:null };
+  // Se descodifica fuera del hilo de dibujo para que el primer paso no dé un tirón
+  const loadSheet = async (o, src) => {
+    if (o.img) return;
+    const im = o.img = new Image(); im.src = src;
+    try { await im.decode(); if (window.createImageBitmap) o.img = await createImageBitmap(im); o.ready = true; } catch (e) { o.img = null; }
+  };
+  const loadWalk = () => loadSheet(WALK, small ? 'gato/caminata-2m.webp' : 'gato/caminata-2.webp');
+  Object.assign(walkCv, { width:WALK.w, height:WALK.h });
+  if (document.readyState === 'complete') loadWalk(); else addEventListener('load', loadWalk);
+  const drawWalk = f => {
+    if (f === WALK.frame) return;
+    WALK.frame = f;
+    walkCtx.clearRect(0, 0, WALK.w, WALK.h);
+    walkCtx.drawImage(WALK.img, f % WALK.cols * WALK.w, Math.floor(f / WALK.cols) * WALK.h, WALK.w, WALK.h, 0, 0, WALK.w, WALK.h);
+  };
+  // Ojos: el borde superior baja hasta el inferior (lid 1 = abierto, 0 = cerrado); el pelaje queda debajo
+  const eyeShapes = [...head.querySelectorAll('.eye-shape')];
+  const lash = $('lash');
+  let lid = 1, lidDrawn = -1, blinkUntil = 0;
+  const drawEyes = o => {
+    if (Math.abs(o - lidDrawn) < .004) return;
+    lidDrawn = o;
+    lash.setAttribute('opacity', clamp((.55 - o) / .45, 0, 1).toFixed(2));   // la línea solo existe con el ojo cerrado
+    const mix = (a, b) => (b + (a - b) * o).toFixed(1);
+    const eye = X => o > .97 ? `M${X(205)} 270H${X(382)}V404H${X(205)}Z`
+      : `M${X(220)} 318C${X(256)} ${mix(276, 404)} ${X(356 + (330 - 356) * o)} ${mix(276, 404)} ${X(364)} 340C${X(356)} 404 ${X(256)} 404 ${X(220)} 318Z`;
+    const d = { l:eye(x => x.toFixed(1)), r:eye(x => (806 - x).toFixed(1)) };
+    eyeShapes.forEach(p => p.setAttribute('d', d[p.dataset.eye]));
+  };
+  drawEyes(1);
+  const pupils = [...head.querySelectorAll('.pupil')];
+  const gaze = { x:0, y:0, next:0 };              // mirada espontánea en reposo
+  const tap = { from:-1e9 };                      // golpecitos con el pie
+  const hop = () => { if (!reduce && S.air === 0 && S.vair === 0) { S.vair = 52; S.vsq -= 6; } };
   let last = performance.now(), active = null;
   const lastSec = stops[stops.length - 1];
   const heroId = stops[0].id;
   const word = document.querySelector('.word');
 
+  let shownPose = '', poseAt = 0, nudgeUntil = 0, nudgeAt = 0, lastWy = -1, eyesDrawn = '', orbitShown = false;
+  addEventListener('resize', () => { nudgeUntil = performance.now() + 2500; });
   const frame = now => {
-    const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+    const dt = clamp((now - last) / 1000, 0, .1); last = now;
+    const sy = scrollY;
     const T = target();
 
     spring(S, 'x', T.v[0], 70, 13, dt);
@@ -729,45 +833,122 @@
     // Ciclo de caminata guiado por la velocidad real
     const speed = Math.abs(S.vx);
     S.walk += (clamp(speed / 40, 0, 1) - S.walk) * Math.min(dt * 10, 1);
-    S.phase += speed * dt * 0.55;
-    const step = Math.sin(S.phase);
-    const bob = -Math.abs(step) * 22 * S.walk;
-    const lean = clamp(S.vx * .12, -9, 9) + step * 3 * S.walk;
+    // cadencia acotada: como mucho unos 3,5 pasos por segundo aunque el scroll sea muy rápido
+    S.phase += (S.walk > .03 ? clamp(speed * .2, 5, 11) : 0) * dt;
+    const W = S.walk * (reduce ? .6 : 1);          // amplitud de la caminata (suave con movimiento reducido)
+    const calm = 1 - S.walk;                       // amplitud del reposo
+    // fotogramas al caminar (con margen para no parpadear entre estados); hacia la izquierda se reflejan
+    WALK.on = WALK.ready && S.air === 0 && S.leap < 2 && S.walk > (WALK.on ? .12 : .28);
+    const pose = WALK.on ? 'walking' : '';
+    if (pose !== shownPose) {
+      if (pose === 'walking') S.phase = 0;            // empieza con los pies juntos
+      if (!reduce) S.vsq += 4;
+      rigInner.classList.toggle('walking', WALK.on); shownPose = pose; poseAt = now;
+    }
+    if (WALK.on) {
+      if (Math.abs(S.vx) > 5) WALK.dir = S.vx < 0 ? -1 : 1;
+      drawWalk(Math.floor(S.phase / (Math.PI * 2) * WALK.n) % WALK.n);
+      if (WALK.shown !== WALK.dir) { WALK.shown = WALK.dir; walkCv.style.transform = `scaleX(${WALK.dir})`; }
+    }
+    const step = Math.sin(S.phase), swing = Math.cos(S.phase);
+    const heading = clamp(S.vx / 40, -1, 1);
+    const lean = reduce ? 0 : clamp(S.vx * .07, -6, 6) + (WALK.on ? 0 : step * 1.6 * W);
 
-    // Se gira (animado) hacia donde camina; quieto mira de frente
-    spring(S, 'flip', S.walk > .25 ? (S.vx < 0 ? -1 : 1) : 1, 140, 17, dt);
+    // Se vuelve hacia donde camina sin reflejar la imagen: gira cabeza, ojos y torso
+    spring(S, 'turn', heading * (reduce ? .5 : 1), 110, 15, dt);
+
+    // Salto balístico (en % del alto): recoge las piernas arriba y se aplasta al caer
+    if (S.air > 0 || S.vair > 0) {
+      S.vair -= 270 * dt; S.air += S.vair * dt;
+      if (S.air <= 0) { S.air = 0; S.vair = 0; S.vsq += 13; }
+    }
+
+    // Salta la franja de tecnologías: la altura depende de lo cerca que pase de sus pies al hacer scroll
+    const feetY = G.h - baseBottom + S.y * G.h / 100, bandMid = G.bandTop + G.bandH / 2;
+    const bandY = bandMid - sy - feetY;
+    const startY = bandMid - (G.h - baseBottom);      // distancia con la página arriba del todo
+    const bandD = Math.abs(bandY > 0 ? bandY / Math.max(40, startY - 6) : bandY / (G.bandH / 2 + 120));
+    const leapPx = bandD < 1 && sy > 4 ? (G.bandH / 2 + 44) * Math.cos(bandD * Math.PI / 2) ** .8 : 0;
+    spring(S, 'leap', leapPx / Math.max(S.s, .1) / G.catH * 100, 190, 22, dt);
+    if (leapPx > 40) leaping = true;
+    else if (leaping && leapPx < 6 && S.leap < 1.5) { leaping = false; if (!reduce) S.vsq += 9; }
 
     // Aterrizaje: aplastamiento elástico al frenar
-    if (!S.landed && S.walk < .1) { S.vsq += 9; S.landed = true; }
+    if (!S.landed && S.walk < .1) { if (!reduce) S.vsq += 9; S.landed = true; }
     if (S.walk > .35) S.landed = false;
     spring(S, 'sq', 0, 320, 15, dt);
 
-    // Cabeza: sigue al ratón; si no hay ratón, mira alrededor; al caminar cabecea
+    // Mirada: al caminar hacia delante; quieto sigue al ratón o mira a su aire
     const idle = now - mouse.t > 2500;
-    const look = idle ? Math.sin(now / 1300) * 3.2 + Math.sin(now / 530) * 1.1 : mouse.a;
-    const dir = S.flip < 0 ? -1 : 1;
-    spring(S, 'head', (look * dir - step * 4 * S.walk) * .55, 90, 12, dt);
+    if (now > gaze.next) {
+      const center = Math.random() < .4;
+      gaze.x = center ? 0 : Math.random() * 2 - 1; gaze.y = center ? 0 : Math.random() - .4;
+      gaze.next = now + 900 + Math.random() * 2200;
+    }
+    const restX = idle ? gaze.x : mouse.x, restY = idle ? gaze.y : mouse.y;
+    lid += ((now < blinkUntil ? 0 : 1) - lid) * Math.min(1, dt * 30);
+    drawEyes(clamp(lid, 0, 1));
+    // los ojos llegan antes que la cabeza
+    spring(S, 'gx', restX * (1 - S.walk) + heading * S.walk, 260, 26, dt);
+    spring(S, 'gy', restY * (1 - S.walk), 260, 26, dt);
+    const look = (idle ? gaze.x * 4 : mouse.a) * (1 - S.walk) + S.turn * 5;
+    spring(S, 'head', clamp(look * .55 - step * 2 * W, -4, 4), 80, 13, dt);
 
-    const floor = lastSec.getBoundingClientRect().bottom - 14;
-    const feet = innerHeight - baseBottom + S.y * innerHeight / 100;   // dónde quedarían los pies
+    // Orejas: hacia atrás con la velocidad y el salto; los tics les dan un empujón
+    const earBack = S.walk * 4 + clamp(-S.vair * .12, -2, 6);
+    spring(S, 'earL', Math.max(0, earBack), 420, 19, dt);
+    spring(S, 'earR', Math.max(0, earBack), 420, 19, dt);
+
+    const resting = !WALK.on || now - poseAt < 260;   // con la caminata en pantalla las capas no se ven
+    // Piernas: se alternan; la del aire se encoge y avanza, la otra queda plantada
+    const tuck = clamp((S.air + S.leap * .5) / 5, 0, 1);
+    const tapT = (now - tap.from) / 1000;
+    const tapLift = tapT >= 0 && tapT < 1.2 ? Math.max(0, Math.sin(tapT / .4 * Math.PI * 2)) * calm : 0;
+    const legPose = (lift, rot) => `translateY(${-lift * 2.4}%) rotate(${rot}deg) scaleY(${1 - lift * .05})`;
+    const liftL = Math.max(0, step) * W, liftR = Math.max(0, -step) * W;
+    if (resting) legL.style.transform = legPose(Math.max(liftL, tuck * .8), -swing * 5 * heading * W + tuck * 3);
+    if (resting) legR.style.transform = legPose(Math.max(liftR, tuck * .8), swing * 5 * heading * W - tuck * 3);
+
+    // Tobillos: la punta cae cuando el pie está en el aire y se levanta al dar golpecitos
+    if (resting) shoeL.style.transform = `rotate(${-Math.max(liftL, tuck) * 8}deg)`;
+    if (resting) shoeR.style.transform = `rotate(${Math.max(liftR, tuck) * 8 - tapLift * 7}deg)`;
+
+    // Cadena: péndulo con inercia, sujeta por arriba
+    spring(S, 'ch', clamp(S.vx * .12, -7, 7) + step * 4 * W, 95, 6, dt);
+    spring(S, 'cy', clamp(S.vair * .0012, -.06, .06) - S.sq * .08, 260, 9, dt);
+    if (resting) chain.style.transform = `skewX(${clamp(S.ch, -9, 9)}deg) scaleY(${1 - clamp(S.cy, -.1, .1)})`;
+
+    // Torso: respira con los pies quietos, balancea el peso y se hunde un poco en cada apoyo
+    const breath = Math.sin(now / 570) * calm;
+    const shift = Math.sin(now / 2100) * calm * .35 + step * .7 * W;
+    const dip = Math.abs(swing) * .7 * W;
+    if (resting) torso.style.transform = `translate(${shift}%, ${dip}%) rotate(${(-step * 1.5 * W + shift * .6)}deg) scale(${1 - breath * .003}, ${1 + breath * .006})`;
+    const bob = -((WALK.on ? 0 : Math.abs(step) * .9 * W) + S.air + Math.max(0, S.leap)) / 100 * G.catH;
+
+    const floor = G.endBottom - sy - 14, feet = feetY;   // dónde quedarían los pies
     const lift = T.id === lastSec.id || T.moving ? Math.min(0, floor - feet) : 0;
-    cat.style.transform = `translateX(-50%) translate(${S.x}vw, calc(${S.y}vh + ${lift}px)) rotate(${S.r}deg) scale(${S.s})`;
-    rig.style.transform = `translateY(${bob}px) rotate(${lean}deg) scale(${S.flip * (1 + S.sq * .06)}, ${1 - S.sq * .08})`;
-    head.style.transform = `rotate(${S.head}deg)`;
+    cat.style.transform = `translate3d(${(S.x * G.w / 100 - G.catW / 2).toFixed(2)}px, ${(S.y * G.h / 100 + lift).toFixed(2)}px, 0) rotate(${S.r}deg) scale(${S.s.toFixed(4)})`;
+    rig.style.transform = `translateY(${bob}px) rotate(${lean}deg) scale(${(1 + S.sq * .06) * (1 - Math.abs(S.turn) * .04)}, ${1 - S.sq * .08})`;
+    if (resting) head.style.transform = `translate(${clamp(S.gx * .5 + S.turn * .7, -1.2, 1.2)}%, ${clamp(S.gy, -1, 1) * 1.1}%) rotate(${S.head}deg)`;
+    if (resting) earL.style.transform = `rotate(${-clamp(S.earL, 0, 13)}deg)`;
+    if (resting) earR.style.transform = `rotate(${clamp(S.earR, 0, 13)}deg)`;
+    const eyes = `translate(${(clamp(S.gx, -1, 1) * 11).toFixed(1)} ${(clamp(S.gy, -1, 1) * 2).toFixed(1)})`;
+    if (eyesDrawn !== eyes) { eyesDrawn = eyes; pupils.forEach(p => p.setAttribute('transform', eyes)); }
     const standing = (T.mode === 'stand' || T.mode === 'on' || T.moving) && Math.abs(S.r) < 20;
     shadow.style.transform = `scale(${1 + bob / 90}, ${1 + bob / 140})`;
-    shadow.style.opacity = standing ? clamp(1 + bob / 55, .3, 1) : 0;
+    shadow.style.opacity = standing ? clamp(1 + bob / 55, .15, 1) : 0;
 
     // Objetos de la sección: salen al estacionarse, se esconden al caminar
     const on = T.moving || S.walk > .2 || !(T.mode === 'stand' || T.mode === 'on') ? null : T.id;
     if (on !== active) {
       if (active && sets[active]) sets[active].classList.remove('on');
       if (on && sets[on]) { propsEl.style.setProperty('--side', T.v[0] < -1 ? -1 : 1); sets[on].classList.add('on'); }
-      active = on;
+      active = on; nudgeUntil = now + 2500;
     }
 
     // Objetos visibles: si alguno se sale de la ventana, se corre hacia dentro
-    if (active && sets[active] && !T.moving) {
+    if (active && sets[active] && !T.moving && now < nudgeUntil && now - nudgeAt > 90) {
+      nudgeAt = now;
       sets[active].querySelectorAll('.prop').forEach(pr => {
         const r = pr.getBoundingClientRect(), m = 16;
         let fix = r.left < m ? m - r.left : (r.right > innerWidth - m ? innerWidth - m - r.right : 0);
@@ -779,11 +960,10 @@
     }
 
     // Iconos del stack en órbita alrededor del gato (dos anillos, en sentidos opuestos, con profundidad)
-    const orbitOn = innerWidth >= 1100 && T.id === 'habilidades' && !T.moving;
-    orbit.classList.toggle('show', orbitOn);
-    if (orbitOn || orbit.classList.contains('show')) {
-      const c = cat.getBoundingClientRect();
-      const cx = c.left + c.width / 2, cy = c.top + c.height / 2, h = c.height;
+    const orbitOn = G.w >= 1100 && T.id === 'habilidades' && !T.moving;
+    if (orbitOn !== orbitShown) orbit.classList.toggle('show', orbitShown = orbitOn);
+    if (orbitOn) {
+      const h = G.catH * S.s, cx = G.cw / 2 + S.x * G.w / 100, cy = feetY + lift - h / 2;
       orbitIcons.forEach((li, i) => {
         const outer = i >= 10, k = outer ? i - 10 : i, n = outer ? orbitIcons.length - 10 : 10;
         const ang = now / 1000 * (outer ? -.32 : .45) + k * Math.PI * 2 / n;
@@ -796,21 +976,42 @@
     }
 
     if (!reduce) {
-      const y = Math.min(scrollY, innerHeight);
+      const y = Math.min(sy, G.h);
+      if (y !== lastWy) {
+        lastWy = y;
       hero.style.setProperty('--wy', y * .25 + 'px');
       hero.style.setProperty('--tsy', y * .1 + 'px');
+      }
     }
     requestAnimationFrame(frame);
   };
   measure();
   addEventListener('resize', measure);
   addEventListener('load', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(document.body);
+  if (document.fonts) document.fonts.ready.then(() => requestAnimationFrame(measure));
   requestAnimationFrame(t => { last = t; frame(t); });
 
   // Saltito al pasar por un botón
   document.querySelectorAll('.cta, .btn').forEach(el => el.addEventListener('pointerenter', () => {
-    S.vy -= 55; S.vsq -= 5;
+    hop();
   }));
+
+
+
+  // Gestos espontáneos: tics de oreja y golpecitos con el pie
+  (function gesture(){
+    setTimeout(() => {
+      const r = Math.random();
+      if (S.walk < .1) {
+        if (r < .3) S.vearL += 260;
+        else if (r < .6) S.vearR += 260;
+        else if (r < .75) { S.vearL += 220; S.vearR += 220; }
+        else tap.from = performance.now();
+      }
+      gesture();
+    }, 1800 + Math.random() * 3000);
+  })();
 
   // ---- Menú móvil ----
   (function(){
@@ -830,9 +1031,8 @@
   // ---- Parpadeo (a veces doble) ----
   (function(){
     const blink = () => {
-      head.classList.add('blink');
-      setTimeout(() => head.classList.remove('blink'), 140);
-      if (Math.random() < .3) setTimeout(() => { head.classList.add('blink'); setTimeout(() => head.classList.remove('blink'), 120); }, 300);
+      blinkUntil = performance.now() + 130;
+      if (Math.random() < .3) setTimeout(() => { blinkUntil = performance.now() + 110; }, 320);
       setTimeout(blink, 2200 + Math.random() * 3200);
     };
     setTimeout(blink, 1500);
@@ -843,7 +1043,8 @@
     const r = cat.getBoundingClientRect();
     const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth;
     const dy = (e.clientY - (r.top + r.height * .15)) / innerHeight;
-    mouse.a = clamp(dx * 16 + dy * 4, -8, 8);
+    mouse.a = clamp(dx * 16, -8, 8);
+    mouse.x = clamp(dx * 3, -1, 1); mouse.y = clamp(dy * 2.5, -1, 1);
     mouse.t = performance.now();
     if (!reduce) hero.style.setProperty('--tx', -(e.clientX / innerWidth - .5) * 8 + 'px');
   });
